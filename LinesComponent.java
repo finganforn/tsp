@@ -69,51 +69,8 @@ public static void main(String[] args) {
 	int delay = 500;
 	int width = 1000;
 	int height = 800;
-	int citiesAmount = 20;
-	int generationsAmount = 40000;
-	int individualsAmount = 10000;
-	
-	/*
-	TspIndividual testInd = new TspIndividual(citiesAmount, width, height);
-	TspGeneration testGen = new TspGeneration(testInd, individualsAmount);
-	testGen.calculateAll();
-	
-	System.out.println("best initial individual: " + testGen.getInd(0).toStrin());
-	boolean giveUp = false;
-	int best = -1;
-	int turnsWithoutImproving = 0;
-	for (int i = 0; i < generationsAmount && !giveUp; i++) {
-		testGen.evolveGen();
-		double bestThisGen = testGen.getInd(0).getTotalDistance();
-		if (best == -1)
-			best = (int)bestThisGen;
-		else {
-			if (best > (int)bestThisGen) {
-				best = (int)bestThisGen;
-				System.out.println("new best: " + best);
-				turnsWithoutImproving = 0;
-			}
-			else
-				turnsWithoutImproving++;
-		}
-		if (turnsWithoutImproving == 2)
-			System.out.println("2 evolves without improving!");
-		if (turnsWithoutImproving > 20) {
-			System.out.println("20 evolves without improving!");
-			giveUp = true;
-		}
-		//testGen.sortGen();
-		//testGen.printGen(false);
-	}
-	System.out.println("best final individual: " + testGen.getInd(0).toStrin());
-	
-	*/
 
 	
-	
-	//TspIndividual tsp = new TspIndividual(citiesAmount, width, height);
-	//TspIndividual tsp = null;
-	//TspIndividual tsp = testGen.getInd(0);
 	
     JFrame testFrame = new JFrame();
     testFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -130,7 +87,7 @@ public static void main(String[] args) {
 	JLabel citiesLabel = new JLabel("Cities");
 	JTextField citiesBox = new JTextField("15");
 	JLabel individualsLabels = new JLabel("Individuals");
-	JTextField indsBox = new JTextField("1000");
+	JTextField indsBox = new JTextField("3000");
 	JCheckBox reverseBox = new JCheckBox("reverse");
 	settingsPanel.add(citiesLabel);
 	settingsPanel.add(citiesBox);
@@ -157,23 +114,23 @@ public static void main(String[] args) {
 				goodSolution = false;
 				
 			
-			int generationsAmount2 = 20000;
-			int citiesAmount2 = 15;
-			int individualsAmount2 = 5000;
+			int generationsAmount = 20000;
+			int citiesAmount = 15;
+			int individualsAmount = 5000;
 			try {
-				citiesAmount2 = Integer.parseInt(citiesBox.getText());
+				citiesAmount = Integer.parseInt(citiesBox.getText());
 				//System.out.println("parsed " + citiesBox.getText() + " to " + citiesAmount2);
-				individualsAmount2 = Integer.parseInt(indsBox.getText());
+				individualsAmount = Integer.parseInt(indsBox.getText());
 				//System.out.println("parsed " + indsBox.getText() + " to " + individualsAmount2);
 			}	
 			catch (Exception ex) {
 				System.out.println("EXCEPTION");
-				citiesAmount2 = 15;
-				individualsAmount2 = 5000;
+				citiesAmount = 15;
+				individualsAmount = 5000;
 			}
 			if (tspg == null) {
-				TspIndividual realInd = new TspIndividual(citiesAmount2, width, height);
-				tspg = new TspGeneration(realInd, individualsAmount2);
+				TspIndividual realInd = new TspIndividual(citiesAmount, width, height);
+				tspg = new TspGeneration(realInd, individualsAmount);
 				//tspg.sortGen();
 			}
 			else
@@ -185,26 +142,29 @@ public static void main(String[] args) {
 			
 			
 			
-			
+			//System.out.println("---------------------------------------- new click -------------");
 			
 			comp.clearLines();
 
 			TspIndividual tsp = tspg.getInd(0);
+			
+			//double generationAvgScore = tspg.averageScore();
+			//System.out.println("avg score for generation: " +  generationAvgScore);
 				
-			City prevC = tsp.getCity(citiesAmount2-1);
+			City prevC = tsp.getCity(citiesAmount-1);
 			City currC = tsp.getCity(0);		
 			//System.out.println("currC: " + currC.citStr() + " prevC: " + prevC.citStr());				
 			comp.addLine(currC.getX(), currC.getY(), prevC.getX(), prevC.getY(), randomColor);
 			prevC = currC;
-			for (int j = 1; j < citiesAmount2; j++) {
+			for (int j = 1; j < citiesAmount; j++) {
 				currC = tsp.getCity(j);
 				prevC = tsp.getCity(j-1);
 					//System.out.println("currC: " + currC.citStr() + " prevC: " + prevC.citStr());
 				comp.addLine(currC.getX(), currC.getY(), prevC.getX(), prevC.getY(), randomColor);
 			}
 			tsp.calcTotalDistance();
-			System.out.println("total distance: " +  tsp.getTotalDistance());
-			System.out.println(tsp.toStrin());
+			//System.out.println("total distance: " +  tsp.getTotalDistance());
+			//System.out.println(tsp.toStrin());
 		//}
         }
     });
@@ -216,45 +176,47 @@ public static void main(String[] args) {
 		
         @Override
         public void actionPerformed(ActionEvent e) {
+			
+			
             comp.clearLines();
 			
 			
-			int generationsAmount2 = 500;
-			int citiesAmount2 = 15;
-			int individualsAmount2 = 5000;
+			int generationsAmount = 500;
+			int citiesAmount = 15;
+			int individualsAmount = 5000;
 			try {
-				citiesAmount2 = Integer.parseInt(citiesBox.getText());
+				citiesAmount = Integer.parseInt(citiesBox.getText());
 				//System.out.println("parsed " + citiesBox.getText() + " to " + citiesAmount2);
-				individualsAmount2 = Integer.parseInt(indsBox.getText());
+				individualsAmount = Integer.parseInt(indsBox.getText());
 				//System.out.println("parsed " + indsBox.getText() + " to " + individualsAmount2);
 			}	
 			catch (Exception ex) {
 				System.out.println("EXCEPTION");
-				citiesAmount2 = 15;
-				individualsAmount2 = 5000;
+				citiesAmount = 15;
+				individualsAmount = 5000;
 			}
-			TspIndividual realInd = new TspIndividual(citiesAmount2, width, height);
-			tspg = new TspGeneration(realInd, individualsAmount2);
+			TspIndividual realInd = new TspIndividual(citiesAmount, width, height);
+			tspg = new TspGeneration(realInd, individualsAmount);
 			//tspg.sortGen();
 			
-			for (int i = 0; i < generationsAmount2; i++) {
+			for (int i = 0; i < generationsAmount; i++) {
 				comp.clearLines();
 				tspg.evolveGen();
 				tspg.sortGen();
 				TspIndividual tsp = tspg.getInd(0);
+				//System.out.println(tsp);
 				
-				City prevC = tsp.getCity(citiesAmount2-1);
+				City prevC = tsp.getCity(citiesAmount-1);
 				City currC = tsp.getCity(0);		
 				//System.out.println("currC: " + currC.citStr() + " prevC: " + prevC.citStr());				
 				comp.addLine(currC.getX(), currC.getY(), prevC.getX(), prevC.getY(), randomColor);
 				prevC = currC;
-				for (int j = 1; j < citiesAmount2; j++) {
+				for (int j = 1; j < citiesAmount; j++) {
 					currC = tsp.getCity(j);
 					prevC = tsp.getCity(j-1);
 					//System.out.println("currC: " + currC.citStr() + " prevC: " + prevC.citStr());
 					comp.addLine(currC.getX(), currC.getY(), prevC.getX(), prevC.getY(), randomColor);
-				}
-				
+				}				
 			}
 			System.out.println("BIG LOOP DONE");
 			

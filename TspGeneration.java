@@ -34,7 +34,7 @@ public class TspGeneration {
 		if (fullInfo) {
 			for (int i = 0; i < individuals.size(); i++) {
 				System.out.println("individual " + i);
-				System.out.println(individuals.get(i).toStrin());
+				System.out.println(individuals.get(i));
 			}
 		}
 		calculateAll();
@@ -44,9 +44,9 @@ public class TspGeneration {
 		for (TspIndividual t : individuals) {
 			double thisRating = t.getTotalDistance();
 			totalRating += thisRating;
-			if (bestRating == -1 || thisRating < bestRating)
+			if (bestRating == -1 || thisRating > bestRating)
 				bestRating = thisRating;
-			if (thisRating > worstRating)
+			if (thisRating < worstRating)
 				worstRating = thisRating;
 		}
 		System.out.println("average rating of generation: " + totalRating/individuals.size());
@@ -66,6 +66,14 @@ public class TspGeneration {
 	public void calculateAll()  {
 		for (TspIndividual i: individuals)
 			i.calcTotalDistance();
+	}
+	public double averageScore() {
+		double tot = 0;
+		for (TspIndividual tspi : individuals) {
+			tspi.calcTotalDistance();
+			tot += tspi.getTotalDistance();
+		}
+		return tot/individuals.size();
 	}
 	public void sortGen() {
 		sortGen(true);
@@ -89,8 +97,9 @@ public class TspGeneration {
 		//populate with multiPointCrossOver
 		for (int i = 1; i < size; i++)
 		{
-			int mom = r.nextInt(size/4);
-			int dad = r.nextInt(size/4);
+			//System.out.println("MPC");
+			int mom = r.nextInt(size/3);
+			int dad = r.nextInt(size/3);
 			TspIndividual child = individuals.get(mom).multiPointCrossOver(individuals.get(dad));
 			newIndividuals.add(child);
 		}		

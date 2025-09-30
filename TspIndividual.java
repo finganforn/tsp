@@ -32,6 +32,28 @@ public class TspIndividual implements Comparable<TspIndividual>{
 		}
 	}
 	public TspIndividual multiPointCrossOver(TspIndividual father) {
+		
+		/*
+		boolean incest = true;
+		for (int k = 0; k < this.cities.size() && k < father.getCities().size() && incest; k++) {
+			if (this.cities.get(k).getX() != father.getCity(k).getX() ||
+				this.cities.get(k).getY() != father.getCity(k).getY()
+				)
+				incest = false;
+		}
+		
+		if (incest) {
+			System.out.println("IDENTICAL PARENTS X(");
+			//System.out.println(this.toStrin());
+			//System.out.println(father.toStrin());
+		}
+		else {
+			System.out.println("DIFFERENT parents :D");
+			//System.out.println(this.toStrin());
+			//System.out.println(father.toStrin());
+		}
+		*/
+		
 		TspIndividual res = new TspIndividual(this.width, this.height, this.cities);
 		Random r = new Random();
 		int momsize = this.cities.size();
@@ -44,8 +66,10 @@ public class TspIndividual implements Comparable<TspIndividual>{
 		int indexB = r.nextInt(1, lowestMax);
 		int i = 0;
 		while (indexA == indexB && i < 100) {
-			if (i == 98)
+			if (i == 98) {
+				System.out.println("FAILSAFE TRIGGERED");
 				return this; //ge upp och ge tillbaka en oförändrad klon
+			}
 			indexA = r.nextInt(1, lowestMax);
 			indexB = r.nextInt(1, lowestMax);
 		}
@@ -53,18 +77,26 @@ public class TspIndividual implements Comparable<TspIndividual>{
 		{
 			int temp = indexA;
 			indexA = indexB;
-			indexB = temp;
-			
+			indexB = temp;			
 		}
+		int indexFA = r.nextInt(1, lowestMax+1 - (indexB - indexA));
+		int indexFB = indexFA + indexB-indexA;
 		
-		//System.out.println("try cross " + father.toStrin() + " unto " + this.toStrin() + " at " + indexA + "->" + indexB);
+		int offset = indexFA - indexA;
+		
+		
+		
+		
+		//System.out.println("cross dads " + indexFA + "->" + indexFB + " to moms " + indexA + "->" + indexB + " offset is " + offset + " momsize is " + momsize);
 		
 			
-		//exempel 3-4-5
+		//exempel dad 3-4-5
+		//till mom 5-6-7
+		//
 		/*
 		//kopiera mor till barn
-		backup barn[3] coords
-		far[3] coords skriv över på barn[3]
+		backup barn[5] coords
+		far[5] coords skriv över på barn[3]
 		barn har nu dubletter av dessa coords
 		hitta index för var
 		lägg in sparade coords		
@@ -74,8 +106,8 @@ public class TspIndividual implements Comparable<TspIndividual>{
 			int tempX = res.cities.get(j).getX();
 			int tempY = res.cities.get(j).getY();
 			//System.out.println("backing up values x" + tempX + "y" + tempY);
-			int newX = father.getCity(j).getX();
-			int newY = father.getCity(j).getY();
+			int newX = father.getCity(j+offset).getX();
+			int newY = father.getCity(j+offset).getY();
 			if (tempX != newX && tempY != newY) {
 				//System.out.println("putting in new values x" + newX + "y" + newY);
 				res.cities.get(j).setX(newX);
@@ -92,6 +124,9 @@ public class TspIndividual implements Comparable<TspIndividual>{
 			}
 			
 		}
+		
+		
+		
 		return res;
 	}
 	public int indexOfCoords(int x, int y, int ignoreIndex) {
@@ -149,7 +184,9 @@ public class TspIndividual implements Comparable<TspIndividual>{
 	public double getTotalDistance() {
 		return totalDist;
 	}
-	public String toStrin() {
+	
+	@Override
+	public String toString() {
 		String res = "TSP.TOSTR()\n";
 		for (int i = 0; i < cities.size(); i++) {
 			res +=  "i"+i+" "+cities.get(i).getX() + "x" + cities.get(i).getY() + "\n";
